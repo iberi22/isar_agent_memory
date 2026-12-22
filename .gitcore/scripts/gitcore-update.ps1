@@ -102,18 +102,11 @@ if (Test-Path $era) {
 }
 # Prefer package consumer SWAL_GOAL (unified goal for all projects)
 $goalPkg = Join-Path $consumer "docs\SWAL_GOAL.md"
-$goalSrc = Join-Path $gcSource "docs\SWAL_PRIVATE_ERA.md"
 if (Test-Path $goalPkg) {
     Copy-Item $goalPkg (Join-Path $docsDir "SWAL_GOAL.md") -Force
-} elseif (Test-Path (Join-Path $gcSource "..\docs\SWAL\GOAL.md")) {
-    Copy-Item (Join-Path $gcSource "..\docs\SWAL\GOAL.md") (Join-Path $docsDir "SWAL_GOAL.md") -Force
 }
-# Also copy monorepo GOAL if available (richer)
-$monoGoal = Join-Path (Split-Path $gcSource -Parent) "docs\SWAL\GOAL.md"
-if (Test-Path $monoGoal) {
-    # Keep short consumer goal as SWAL_GOAL; full canonical also as SWAL_GOAL_FULL when monorepo
-    Copy-Item $monoGoal (Join-Path $docsDir "SWAL_GOAL_CANONICAL.md") -Force
-}
+# The monorepo docs/SWAL/GOAL.md is internal and this script also runs on public
+# repositories, so its content is never copied. An existing copy is left as it is.
 
 # Copy all consumer scripts
 $srcScripts = Join-Path $consumer "scripts"
