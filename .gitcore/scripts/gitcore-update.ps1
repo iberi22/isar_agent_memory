@@ -106,7 +106,13 @@ if (Test-Path $goalPkg) {
     Copy-Item $goalPkg (Join-Path $docsDir "SWAL_GOAL.md") -Force
 }
 # The monorepo docs/SWAL/GOAL.md is internal and this script also runs on public
-# repositories, so its content is never copied. An existing copy is left as it is.
+# repositories, so its content is never copied. Earlier versions did copy it: delete
+# that copy if it is still the withdrawn text. Anything else under that name is kept.
+$oldGoal = Join-Path $docsDir "SWAL_GOAL_CANONICAL.md"
+if ((Test-Path $oldGoal) -and (Select-String -Path $oldGoal -SimpleMatch 'ownership + yield' -Quiet)) {
+    Remove-Item $oldGoal -Force
+    Write-GcLog "Removed the withdrawn SWAL_GOAL_CANONICAL.md"
+}
 
 # Copy all consumer scripts
 $srcScripts = Join-Path $consumer "scripts"
